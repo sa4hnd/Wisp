@@ -1,0 +1,10 @@
+{
+  "name": "Wisp",
+  "short_name": "Wisp",
+  "description": "Open-source iPhone and Apple Watch chat for your ChatGPT (Codex) or Claude subscription.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#05060c",
+  "theme_color": "#05060c",
+  "icons": [{ "src": "/assets/icon.png", "sizes": "any", "type": "image/png" }]
+}

@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wisp – Open-source ChatGPT and Claude client for iPhone</title>
+  <meta name="description" content="Use your own ChatGPT or Claude subscription in a native, open-source AI chat app for iPhone and Apple Watch. Track limits, switch models and keep history local.">
+  <link rel="canonical" href="https://wisp-apple.vercel.app/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#05060c">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wisp">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://wisp-apple.vercel.app/">
+  <meta property="og:title" content="Wisp: your AI subscription, in a native iPhone app">
+  <meta property="og:description" content="An open-source SwiftUI chat client for iPhone and Apple Watch that connects directly to the ChatGPT (Codex) or Claude plan you already pay for. No Wisp server, no tracking.">
+  <meta property="og:image" content="https://wisp-apple.vercel.app/assets/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wisp running on iPhone, with a dark violet chat interface.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wisp: your AI subscription, in a native iPhone app">
+  <meta name="twitter:description" content="Open-source iPhone and Apple Watch chat for your ChatGPT (Codex) or Claude plan. Keychain-only credentials, no Wisp server, no tracking.">
+  <meta name="twitter:image" content="https://wisp-apple.vercel.app/assets/social.png">
+  <meta name="twitter:image:alt" content="Wisp running on iPhone, with a dark violet chat interface.">
+
+  <link rel="icon" type="image/png" href="/assets/icon.png">
+  <link rel="apple-touch-icon" href="/assets/icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" as="image" href="/assets/chat.png" fetchpriority="high">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/main.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://wisp-apple.vercel.app/#website",
+        "url": "https://wisp-apple.vercel.app/",
+        "name": "Wisp",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://wisp-apple.vercel.app/#app",
+        "name": "Wisp",
+        "description": "Open-source native iPhone and Apple Watch AI chat client that uses your existing ChatGPT (Codex) or Claude subscription. Credentials are stored in the device Keychain and requests go directly to the provider.",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "iOS 26 or later; watchOS 10 or later",
+        "url": "https://wisp-apple.vercel.app/",
+        "image": "https://wisp-apple.vercel.app/assets/icon.png",
+        "screenshot": [
+          "https://wisp-apple.vercel.app/assets/chat.png",
+          "https://wisp-apple.vercel.app/assets/usage.png",
+          "https://wisp-apple.vercel.app/assets/picker.png",
+          "https://wisp-apple.vercel.app/assets/settings.png"
+        ],
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free source code. A separate provider subscription is required for chat." },
+        "softwareHelp": "https://github.com/sa4hnd/Wisp#readme",
+        "sameAs": "https://github.com/sa4hnd/Wisp"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://wisp-apple.vercel.app/#source",
+        "name": "Wisp source code",
+        "codeRepository": "https://github.com/sa4hnd/Wisp",
+        "programmingLanguage": "Swift",
+        "license": "https://opensource.org/license/mit",
+        "runtimePlatform": "iOS, watchOS",
+        "targetProduct": { "@id": "https://wisp-apple.vercel.app/#app" }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://wisp-apple.vercel.app/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Wisp on the App Store?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Wisp is distributed as source code on GitHub. You build it in Xcode and install it on your own iPhone and Apple Watch." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which subscriptions does Wisp work with?",
+            "acceptedAnswer": { "@type": "Answer", "text": "ChatGPT plans through Codex, imported as a Codex account export, and Claude plans such as Max, connected with a Claude Code OAuth token or a Claude account export. Wisp does not include a subscription of its own." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Wisp send my chats or credentials to a Wisp server?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. There is no Wisp server. Credentials are stored in the device-only Keychain, conversations are saved on your iPhone, and requests go directly to OpenAI or Anthropic, whose own retention policies apply. The app and this website include no analytics." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Wisp affiliated with OpenAI or Anthropic?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Wisp is an independent open-source project. It relies on provider endpoints and model availability that can change, and you are responsible for following your provider's terms." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the Apple Watch app work without an iPhone?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Chat needs the paired iPhone in reach, because the phone runs the chat engine and saves the conversation. The Watch keeps a usage summary for offline viewing." }
+          },
+          {
+            "@type": "Question",
+            "name": "What do I need to build Wisp?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A Mac with an Xcode version that includes the iOS 26 SDK, an Apple ID for code signing, and an iPhone running iOS 26 or later. The Watch companion needs watchOS 10 or later." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the cost figures what I actually pay?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Wisp estimates what your completed requests would cost at standard API rates, as a way to understand usage. Your actual charge is your subscription price." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <div class="nav__inner">
+      <a class="brand" href="#top" aria-label="Wisp, back to top">
+        <img src="/assets/icon.png" alt="" width="28" height="28" decoding="async">
+        <span>Wisp</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#watch">Watch</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#build">Build</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--small btn--ghost" href="https://github.com/sa4hnd/Wisp" rel="noopener">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="aurora" aria-hidden="true">
+        <canvas class="aurora__canvas" data-aurora></canvas>
+      </div>
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Open source for iPhone and Apple Watch</p>
+        <h1 id="hero-title">Your AI plans. <br><span class="glow">One native app.</span></h1>
+        <p class="lede">Use your ChatGPT or Claude subscription on iPhone and Apple&nbsp;Watch. Wisp connects directly to each provider and keeps your chat history on your phone.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#build">Build from source</a>
+          <a class="btn btn--ghost" href="#features">Explore features</a>
+        </div>
+        <ul class="facts" aria-label="Requirements and principles">
+          <li>iOS 26</li>
+          <li>watchOS 10</li>
+          <li>MIT license</li>
+        </ul>
+      </div>
+
+      <div class="stage" aria-label="Wisp screenshots">
+        <figure class="device device--left">
+          <img src="/assets/usage.png" alt="Wisp Usage screen with plan badges and glowing bars showing the remaining allowance for each usage window." loading="lazy" decoding="async">
+        </figure>
+        <figure class="device device--center">
+          <img src="/assets/chat.png" alt="Wisp chat screen on iPhone: a conversation with a formatted answer above the message composer." decoding="async" fetchpriority="high">
+        </figure>
+        <figure class="device device--right">
+          <img src="/assets/home.png" alt="Wisp’s pixel-art night sky on the new chat screen." loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <p class="demo-note">Captured on iPhone with sample conversations and usage.</p>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">How it works</p>
+          <h2 id="how-title">Connect your own subscription.</h2>
+        </header>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">1</span>
+            <h3>Connect your account</h3>
+            <p>Import an authorized Codex or Claude subscription export in Settings. Wisp can also verify a Claude token directly with Anthropic. Credentials are stored in the iPhone Keychain.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">2</span>
+            <h3>Ask a question</h3>
+            <p>Choose a model and a reasoning effort from the composer, attach PDFs and photos, and get answers with math, tables, citations and live figures.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num" aria-hidden="true">3</span>
+            <h3>Know what you have left</h3>
+            <p>A ring in the sidebar shows your lowest remaining allowance. Open Usage for every window, its reset time and an estimate of what the same requests would cost on the API.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="kicker">Features</p>
+          <h2 id="features-title">From a quick question to a working chart.</h2>
+          <p class="section__sub">Explore documents, work through a problem or pick up an earlier conversation.</p>
+        </header>
+
+        <div class="bento">
+          <article class="card card--wide reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6c0 2.2 1.2 3.6 2.2 4.6.6.6.8 1.2.8 1.9V17h6v-1.5c0-.7.2-1.3.8-1.9 1-1 2.2-2.4 2.2-4.6a6 6 0 0 0-6-6Zm-2 16h4M10.5 21h3" /></svg>
+            </div>
+            <h3>A starting point for every chat</h3>
+            <p>Choose a default model, reasoning effort and privacy mode. You can also reuse the last model and effort from a saved iPhone chat. Existing chats keep their own choices.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6" /></svg>
+            </div>
+            <h3>Files in, files out</h3>
+            <p>Attach PDFs, photos and text. Ask for a PDF, an editable Word document, a Markdown study guide or a CSV table, then render and share it on device.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6" /></svg>
+            </div>
+            <h3>Answers you can interact with</h3>
+            <p>Charts, labeled figures and animated SVG diagrams render inside the reply with a bundled OpenUI renderer. Motion pauses offscreen and honors Reduce Motion.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" /><path d="m20 20-4.2-4.2" /></svg>
+            </div>
+            <h3>Picks up where you stopped</h3>
+            <p>Ask to continue last week’s conversation. Wisp searches your other saved chats on the device and sends up to three relevant excerpts with that reply.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="2.5 2.5" /></svg>
+            </div>
+            <h3>Temporary chats</h3>
+            <p>Start a chat that stays in memory only. It skips history, titles and memory writes, and disappears when you leave it.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v10H3z" /></svg>
+            </div>
+            <h3>Spaces with their own files</h3>
+            <p>Group chats into spaces with shared files and instructions. Files in a space are searched locally and included when you chat there.</p>
+          </article>
+
+          <article class="card card--wide reveal">
+            <div class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9Z" /></svg>
+            </div>
+            <h3>Web search, memories, Live Activities</h3>
+            <p>Use the provider’s hosted web search with sources, keep saved memories and custom instructions on the device, and follow long replies from the Lock Screen. A local calculator and optional AssemblyAI voice features round it out.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section split split--reverse" id="effort" aria-labelledby="effort-title">
+      <div class="container split__inner">
+        <div class="split__copy reveal">
+          <p class="kicker">Model &amp; effort</p>
+          <h2 id="effort-title">How much thinking does this need?</h2>
+          <p>Tap the brain in the composer to switch between ChatGPT and Claude. Move the slider toward Low for a quick answer, or choose Ultra to ask for a second look at calculations and assumptions.</p>
+          <p>The picker shows the active plan and its remaining allowance before you send.</p>
+        </div>
+        <figure class="picker-shot reveal">
+          <img src="/assets/picker.png" width="990" height="2151" loading="lazy" alt="Wisp’s iPhone model picker with ChatGPT and Claude choices and the glowing reasoning effort slider">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Usage -->
+    <section class="section split" id="usage" aria-labelledby="usage-title">
+      <div class="container split__inner">
+        <div class="split__copy reveal">
+          <p class="kicker">Usage</p>
+          <h2 id="usage-title">See what’s left on each plan.</h2>
+          <p>Choose which Codex plan to use first. If it fails before a reply starts, Wisp can retry with your other connected Codex plan. Claude stays separate.</p>
+          <ul class="ticks">
+            <li>Every usage window, with its local reset time</li>
+            <li>Pull down to refresh, with provider cooldowns respected</li>
+            <li>An estimate of the API-equivalent cost of requests made on this device, kept separate from your subscription charge</li>
+          </ul>
+          <div class="meter" aria-hidden="true">
+            <span class="meter__bar meter__bar--ok"></span>
+            <span class="meter__bar meter__bar--warn"></span>
+            <span class="meter__bar meter__bar--low"></span>
+          </div>
+        </div>
+        <figure class="device device--solo reveal">
+          <img src="/assets/usage.png" alt="Usage screen in Wisp showing plan badges, remaining allowances as glowing bars and reset times." loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Watch -->
+    <section class="section split split--reverse" id="watch" aria-labelledby="watch-title">
+      <div class="container split__inner">
+        <div class="split__copy reveal">
+          <p class="kicker">Apple Watch</p>
+          <h2 id="watch-title">A quick question,<br>straight from your wrist.</h2>
+          <p>Wisp opens to Chat on Apple Watch. Dictate, type or use Scribble, review the draft and send. Continue any of your 20 most recent saved chats, and change the model and effort without touching the phone’s settings.</p>
+          <ul class="ticks">
+            <li>Swipe left for plan badges, allowances and reset times</li>
+            <li>Your iPhone runs the chat and saves the conversation</li>
+            <li>The Watch receives no account tokens</li>
+          </ul>
+        </div>
+        <div class="watch reveal" role="img" aria-label="Illustration of the Wisp chat screen on Apple Watch, with dictation and typing options.">
+          <div class="watch__band watch__band--top"></div>
+          <div class="watch__case">
+            <span class="watch__crown"></span>
+            <div class="watch__screen">
+              <p class="watch__title">Wisp</p>
+              <p class="watch__bubble">What’s the derivative of sin²x?</p>
+              <span class="watch__pill watch__pill--primary">Dictate</span>
+              <span class="watch__pill">Type a reply</span>
+            </div>
+          </div>
+          <div class="watch__band watch__band--bottom"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="section split" id="privacy" aria-labelledby="privacy-title">
+      <div class="container split__inner">
+        <div class="split__copy reveal">
+          <p class="kicker">Privacy</p>
+          <h2 id="privacy-title">Your history lives on your iPhone.</h2>
+          <dl class="defs">
+            <div>
+              <dt>No Wisp server</dt>
+              <dd>Requests go straight from your iPhone to OpenAI or Anthropic. Their retention policies apply. Optional voice features send audio or text to AssemblyAI.</dd>
+            </div>
+            <div>
+              <dt>Device-only Keychain</dt>
+              <dd>Tokens are stored in the device-only Keychain. Disconnecting a plan keeps your conversations.</dd>
+            </div>
+            <div>
+              <dt>Saved on your device</dt>
+              <dd>Conversations, memories and spaces live in Wisp on your iPhone. Wisp does not sync your ChatGPT or Claude account history.</dd>
+            </div>
+            <div>
+              <dt>No tracking</dt>
+              <dd>Wisp includes no analytics or advertising trackers.</dd>
+            </div>
+          </dl>
+        </div>
+        <figure class="device device--solo reveal">
+          <img src="/assets/settings.png" alt="Wisp Settings screen with subscription, tool and memory controls." loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Limitations -->
+    <section class="section" id="limitations" aria-labelledby="limits-title">
+      <div class="container">
+        <div class="note reveal">
+          <div class="note__head">
+            <p class="kicker">Before you start</p>
+            <h2 id="limits-title">What you’ll need.</h2>
+          </div>
+          <ul class="note__list">
+            <li><strong>Not affiliated with OpenAI or Anthropic.</strong> Wisp is an independent project. ChatGPT, Codex and Claude are trademarks of their owners.</li>
+            <li><strong>Built on endpoints that can change.</strong> Wisp depends on provider endpoints and model availability that may change or stop working without notice.</li>
+            <li><strong>Your provider’s terms still apply.</strong> You are responsible for using your own account in line with them.</li>
+            <li><strong>Not in the App Store.</strong> You build and sign it yourself in Xcode.</li>
+            <li><strong>No plan included.</strong> Wisp needs your own ChatGPT (Codex) or Claude subscription.</li>
+            <li><strong>Watch chat needs the iPhone nearby.</strong> Very long answers, files and interactive views open on the phone.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Build -->
+    <section class="section" id="build" aria-labelledby="build-title">
+      <div class="container build">
+        <header class="section__head reveal">
+          <p class="kicker">Build from source</p>
+          <h2 id="build-title">Build Wisp in Xcode.</h2>
+          <p class="section__sub">You will need a Mac with an Xcode release that includes the iOS 26 SDK, an Apple ID for signing and an iPhone on iOS 26 or later. The Watch app needs watchOS 10 or later.</p>
+        </header>
+
+        <div class="build__grid">
+          <ol class="build__steps reveal">
+            <li><strong>Clone</strong> the repository from GitHub.</li>
+            <li><strong>Open Prism.xcodeproj</strong> in Xcode and let the packages resolve.</li>
+            <li><strong>Set unique bundle IDs</strong> for the iPhone, widgets, tests and Watch targets. Update the Watch companion ID to match the iPhone app.</li>
+            <li><strong>Select your team</strong> under Signing &amp; Capabilities, choose your iPhone and press Run.</li>
+            <li><strong>Connect a plan</strong> from Settings, then Subscription &amp; usage.</li>
+          </ol>
+
+          <div class="terminal reveal">
+            <div class="terminal__bar">
+              <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="terminal__label">Terminal</span>
+              <button class="copy" type="button" data-copy="#build-commands" aria-label="Copy build commands">Copy</button>
+            </div>
+<pre><code id="build-commands">git clone https://github.com/sa4hnd/Wisp.git
+cd Wisp
+open Prism.xcodeproj</code></pre>
+          </div>
+        </div>
+        <p class="build__more reveal">The <a href="https://github.com/sa4hnd/Wisp#readme" rel="noopener">README</a> covers account import formats, the Watch companion and the license. Keep tokens and exports out of source control.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq">
+        <header class="section__head reveal">
+          <p class="kicker">FAQ</p>
+          <h2 id="faq-title">Questions, answered.</h2>
+        </header>
+        <div class="faq__list">
+          <details class="reveal">
+            <summary>Is Wisp on the App Store?</summary>
+            <p>No. Wisp is distributed as source code on GitHub. You build it in Xcode and install it on your own iPhone and Apple Watch.</p>
+          </details>
+          <details class="reveal">
+            <summary>Which subscriptions does Wisp work with?</summary>
+            <p>ChatGPT plans through Codex, imported as a Codex account export, and Claude plans such as Max, connected with a Claude Code OAuth token or a Claude account export. Wisp does not include a subscription of its own.</p>
+          </details>
+          <details class="reveal">
+            <summary>Does Wisp send my chats or credentials to a Wisp server?</summary>
+            <p>No. There is no Wisp server. Credentials are stored in the device-only Keychain, conversations are saved on your iPhone, and requests go directly to OpenAI or Anthropic, whose own retention policies apply. The app and this website include no analytics.</p>
+          </details>
+          <details class="reveal">
+            <summary>Is Wisp affiliated with OpenAI or Anthropic?</summary>
+            <p>No. Wisp is an independent open-source project. It relies on provider endpoints and model availability that can change, and you are responsible for following your provider’s terms.</p>
+          </details>
+          <details class="reveal">
+            <summary>Does the Apple Watch app work without an iPhone?</summary>
+            <p>Chat needs the paired iPhone in reach, because the phone runs the chat engine and saves the conversation. The Watch keeps a usage summary for offline viewing.</p>
+          </details>
+          <details class="reveal">
+            <summary>What do I need to build Wisp?</summary>
+            <p>A Mac with an Xcode version that includes the iOS 26 SDK, an Apple ID for code signing, and an iPhone running iOS 26 or later. The Watch companion needs watchOS 10 or later.</p>
+          </details>
+          <details class="reveal">
+            <summary>Are the cost figures what I actually pay?</summary>
+            <p>No. Wisp estimates what your completed requests would cost at standard API rates, as a way to understand usage. Your actual charge is your subscription price.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="cta__glow" aria-hidden="true"></div>
+      <img class="cta__icon" src="/assets/icon.png" alt="" width="88" height="88" loading="lazy" decoding="async">
+      <h2 id="cta-title">Build your own Wisp.</h2>
+      <p>Read the Swift source, change the interface or contribute a fix.</p>
+      <a class="btn btn--primary" href="https://github.com/sa4hnd/Wisp" rel="noopener">View Wisp on GitHub</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__brand"><img src="/assets/icon.png" alt="" width="20" height="20" loading="lazy" decoding="async"> Wisp</p>
+      <p class="footer__legal">Wisp is an independent open-source project, not affiliated with or endorsed by OpenAI, Anthropic or Apple. ChatGPT, Codex, Claude, iPhone and Apple Watch are trademarks of their respective owners.</p>
+      <p class="footer__links"><a href="https://github.com/sa4hnd/Wisp" rel="noopener">Source on GitHub</a> <span aria-hidden="true">·</span> <a href="#privacy">Privacy</a> <span aria-hidden="true">·</span> <a href="#limitations">Limitations</a></p>
+    </div>
+  </footer>
+</body>
+</html>

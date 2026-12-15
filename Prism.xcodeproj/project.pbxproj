@@ -1,0 +1,935 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0077E2B5D6755F857BF1BF86 /* WatchChatStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B0FC35C05A15A0B2E20CDDA /* WatchChatStore.swift */; };
+		022C70F9CA0EC0A5C4CF575C /* ReplyAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = E157D2DDCFE2AF490F1B35DD /* ReplyAttributes.swift */; };
+		0742E3F443F0CE2032B1C164 /* bar-low.png in Resources */ = {isa = PBXBuildFile; fileRef = 7930AF85BD14501DDEC3121D /* bar-low.png */; };
+		07531E56C7D936DD33416568 /* MarkdownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E6A79BF8E8678F1B3900854 /* MarkdownView.swift */; };
+		0982693C88616D4B05A5060D /* bar-plus.png in Resources */ = {isa = PBXBuildFile; fileRef = F685FE347F48CB117FE5FBCE /* bar-plus.png */; };
+		0C7572E72B4980A6C118F55B /* ChatHistorySearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9C6FD04B14A15129666F794 /* ChatHistorySearch.swift */; };
+		0CC132426BA9EBA44CFED25F /* UsageLedger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68104B242C670A83FC4BE07E /* UsageLedger.swift */; };
+		104123C0CEC3E3AF6CBAEE74 /* badge-pro.png in Resources */ = {isa = PBXBuildFile; fileRef = 2FB6153EB31648A1C2E23126 /* badge-pro.png */; };
+		11CA28D91E6F7B4A668177DC /* bar-critical.png in Resources */ = {isa = PBXBuildFile; fileRef = 525EFD3BBC84C92D12ACCD1E /* bar-critical.png */; };
+		1A18D0EBBE117E4187D1442D /* UsageEffects.swift in Sources */ = {isa = PBXBuildFile; fileRef = F34F91A379FEB680F45FCEAC /* UsageEffects.swift */; };
+		208E109E2EF75AA208AF2176 /* PrismApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26B8078AD319F7386EE02C62 /* PrismApp.swift */; };
+		27E959CB6C8D144B0F06E113 /* JSONValue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F958EC45C0CCAC37B4167CC /* JSONValue.swift */; };
+		2FBBD6AEC0BA11FAE9DBC9D0 /* ChatStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBDE3509BA2B478424FC7DCD /* ChatStore.swift */; };
+		3217E7BBF12BFB183AF7F8AA /* ReplyAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = E157D2DDCFE2AF490F1B35DD /* ReplyAttributes.swift */; };
+		3ACB8DEE9BCB6541F1F89CA5 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7190E41A38D21E2D577E419 /* ChatView.swift */; };
+		3F36434B13721692FD288278 /* DocumentViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CCE7B697028EA3C1F2EDF3A /* DocumentViewer.swift */; };
+		48DB32B358735144CF596C91 /* WatchChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98694C0BF1C7F8F0E19D110E /* WatchChatView.swift */; };
+		4F637CDA3932AEA7FEBEC71B /* WatchSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = B534001B6951F52502DE07A4 /* WatchSurface.swift */; };
+		58898CE58EE795CEF0518594 /* Memory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A651CBB3B57F63B1BA1688BB /* Memory.swift */; };
+		5D9283D75E560A717290B03D /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B777C279615122B77CBBB7A5 /* RootView.swift */; };
+		5EA917AF5480F8C34E794B7E /* MarkdownUI in Frameworks */ = {isa = PBXBuildFile; productRef = 423DCA14ADB6F325873F2B0D /* MarkdownUI */; };
+		64E4C57C6E2C048EC9FE9D9E /* bar-empty.png in Resources */ = {isa = PBXBuildFile; fileRef = F4B9CF0E1E0AA66A26225434 /* bar-empty.png */; };
+		6C0D57147DB4F9D33F71EF61 /* WordDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 648E7C7700D81A1B2527F836 /* WordDocument.swift */; };
+		6D29E2A0B6279C9E01D2A77C /* WispTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B12FF445DF281D75B1B09890 /* WispTheme.swift */; };
+		71DC76C641942283610B9015 /* badge-plus.png in Resources */ = {isa = PBXBuildFile; fileRef = 154D632510161DCD6F1A28F3 /* badge-plus.png */; };
+		74B3E2DD3510B49D4F4A0611 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 797614D7F2C2EB4869DFFE9C /* Assets.xcassets */; };
+		77A76B13DCF74FDF3C352B92 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4596E0E35AD5094262C86EE0 /* APIClient.swift */; };
+		783F19057534AA642C05ED4A /* MessageViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C77E9C10E4C67AAA3279387 /* MessageViews.swift */; };
+		79E2A33077D7D7BCABFA3753 /* LiveReply.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02DCD09A9C2C4E46650BA593 /* LiveReply.swift */; };
+		8BA8E0932796FC3D83CCB094 /* KeystoneWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2C4EF466FC1BA877D1FEE4F7 /* KeystoneWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8F4B3FF7F7DDE2DCD008815B /* WatchChat.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8DE9169431456BEAF0A4E68 /* WatchChat.swift */; };
+		97A9C68C5AABB2FD1AE00A44 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 797614D7F2C2EB4869DFFE9C /* Assets.xcassets */; };
+		AAB2EB0D8C88EF1F650E4313 /* WatchUsageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 008BFA9C74306950FBB924D9 /* WatchUsageView.swift */; };
+		AABA87178E41FF6B0A75CE88 /* UsageStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13FC5B0505AF5171B0C34648 /* UsageStyle.swift */; };
+		B0E4DEABBEB1DC031AFBD575 /* WispWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = EE1C49C32904244756430866 /* WispWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B4A6AA3592E723CF0B24CBD8 /* UsageSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 940F3BE65DDE32C05708E7F4 /* UsageSnapshot.swift */; };
+		B644F26F890ADD9221944342 /* bar-claude.png in Resources */ = {isa = PBXBuildFile; fileRef = 601FAD18D53384EAF060824E /* bar-claude.png */; };
+		B68FEA28673FFACECA623584 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37FCA2F6D86DC0FF7BB4E823 /* Models.swift */; };
+		B796FF2A691E40D47380EB8D /* Images.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31A2C5A806E799DE063D7D19 /* Images.swift */; };
+		BCA4072720C6B76D1509390B /* KeyboardLatencyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2E966EE79321D77FCD0DC81 /* KeyboardLatencyTests.swift */; };
+		BFEA1345FA0BD886117DF22C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6A73AA278B4E5C510EA9A91 /* SettingsView.swift */; };
+		C16B06A8DB92F6DE0A774257 /* badge-claude.png in Resources */ = {isa = PBXBuildFile; fileRef = DD32F5EA7D02D8FA01435E1A /* badge-claude.png */; };
+		C5ABC5BB562F723DF5239332 /* Exporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2442DD6D5E3E31BD0C1D20AA /* Exporter.swift */; };
+		CA328FED19D89965BEF78D65 /* SwiftMath in Frameworks */ = {isa = PBXBuildFile; productRef = E4C0DED763C7A9EDE066B33C /* SwiftMath */; };
+		CCF6875414E5E5B45EA6C6DB /* EffortPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACA0EB146B2699D89BD771F3 /* EffortPicker.swift */; };
+		D07B214E47E1F765A327EEBD /* WatchUsageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8520AB7219FFF573C221260B /* WatchUsageStore.swift */; };
+		D21366E9C203E026BD79320D /* Spaces.swift in Sources */ = {isa = PBXBuildFile; fileRef = B08F4C06C77EC76474EAF4AE /* Spaces.swift */; };
+		D49B6CEA91F4B49DDBDFFECD /* Voice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3248B746A46C0831D9E9AED4 /* Voice.swift */; };
+		D557F9490E58FA7C42D2DBCE /* WispWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8238067F2F877360A9DE9BA8 /* WispWatchApp.swift */; };
+		DEBDF47FF546646F3DA88158 /* ReplyLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50083465000E289911529673 /* ReplyLiveActivity.swift */; };
+		E07737D5F7AF3FA9DFBA22CB /* Web in Resources */ = {isa = PBXBuildFile; fileRef = 7F848FEA1F3059A7CF044EBB /* Web */; };
+		E080723440A3D6F2FB76CBBE /* WatchPublisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50E206C1B720B9CBC2552B50 /* WatchPublisher.swift */; };
+		E0F4BDFE3DF04FB9D4A2F18F /* UsageSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 940F3BE65DDE32C05708E7F4 /* UsageSnapshot.swift */; };
+		E79076A158581EC5184C2CE3 /* WispTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B12FF445DF281D75B1B09890 /* WispTheme.swift */; };
+		E9209B0301C49E327917BFF0 /* bar-pro.png in Resources */ = {isa = PBXBuildFile; fileRef = 290A431D7926FB2DC51F3E41 /* bar-pro.png */; };
+		EA90D864C816C4FA606EE102 /* UsageStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13FC5B0505AF5171B0C34648 /* UsageStyle.swift */; };
+		F73111CBD8EF2C96515F0A84 /* UsageEffects.metal in Sources */ = {isa = PBXBuildFile; fileRef = E7EBBF5D5917720363451431 /* UsageEffects.metal */; };
+		F791FA87EDAEA768EC160A5F /* GenUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = E72CD5BB0918323407E1A5D9 /* GenUI.swift */; };
+		F7A2CA96AA6B7D5FCD5EC6AA /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = C78D7C733A35DB715CA5D400 /* Haptics.swift */; };
+		FE78D48CA55ACD11D5534D14 /* WatchChat.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8DE9169431456BEAF0A4E68 /* WatchChat.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		38DA6546A790C5EAF45BAE2E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F89E62DC5A2CEA3C9FF3EC43 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EAAA1725550DF802882CECC4;
+			remoteInfo = KeystoneWidgets;
+		};
+		655DB423427494A46E0B1BF9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F89E62DC5A2CEA3C9FF3EC43 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CDFC0F00FA9F3945D4407FE1;
+			remoteInfo = Prism;
+		};
+		828504B743576DA3D293260F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F89E62DC5A2CEA3C9FF3EC43 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F5EC24909AF61F2E8459E5C0;
+			remoteInfo = WispWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		20AA94B06AAE0A48753A277C /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8BA8E0932796FC3D83CCB094 /* KeystoneWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A11622C6E1DB429C525BDF51 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				B0E4DEABBEB1DC031AFBD575 /* WispWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		008BFA9C74306950FBB924D9 /* WatchUsageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchUsageView.swift; sourceTree = "<group>"; };
+		02DCD09A9C2C4E46650BA593 /* LiveReply.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveReply.swift; sourceTree = "<group>"; };
+		13FC5B0505AF5171B0C34648 /* UsageStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageStyle.swift; sourceTree = "<group>"; };
+		154D632510161DCD6F1A28F3 /* badge-plus.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "badge-plus.png"; sourceTree = "<group>"; };
+		1CCE7B697028EA3C1F2EDF3A /* DocumentViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentViewer.swift; sourceTree = "<group>"; };
+		2442DD6D5E3E31BD0C1D20AA /* Exporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Exporter.swift; sourceTree = "<group>"; };
+		26B8078AD319F7386EE02C62 /* PrismApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrismApp.swift; sourceTree = "<group>"; };
+		290A431D7926FB2DC51F3E41 /* bar-pro.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-pro.png"; sourceTree = "<group>"; };
+		2C4EF466FC1BA877D1FEE4F7 /* KeystoneWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = KeystoneWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		2C77E9C10E4C67AAA3279387 /* MessageViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageViews.swift; sourceTree = "<group>"; };
+		2FB6153EB31648A1C2E23126 /* badge-pro.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "badge-pro.png"; sourceTree = "<group>"; };
+		31A2C5A806E799DE063D7D19 /* Images.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Images.swift; sourceTree = "<group>"; };
+		3248B746A46C0831D9E9AED4 /* Voice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Voice.swift; sourceTree = "<group>"; };
+		37FCA2F6D86DC0FF7BB4E823 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		3CBECDC40DB2F7D8BF88B956 /* Prism.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Prism.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4596E0E35AD5094262C86EE0 /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		50083465000E289911529673 /* ReplyLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplyLiveActivity.swift; sourceTree = "<group>"; };
+		50E206C1B720B9CBC2552B50 /* WatchPublisher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchPublisher.swift; sourceTree = "<group>"; };
+		525EFD3BBC84C92D12ACCD1E /* bar-critical.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-critical.png"; sourceTree = "<group>"; };
+		5EE5BE13B5E86C701D1188BB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		601FAD18D53384EAF060824E /* bar-claude.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-claude.png"; sourceTree = "<group>"; };
+		62562AD35502A54D473FB5AB /* KeystoneUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = KeystoneUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		648E7C7700D81A1B2527F836 /* WordDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordDocument.swift; sourceTree = "<group>"; };
+		68104B242C670A83FC4BE07E /* UsageLedger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageLedger.swift; sourceTree = "<group>"; };
+		7930AF85BD14501DDEC3121D /* bar-low.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-low.png"; sourceTree = "<group>"; };
+		797614D7F2C2EB4869DFFE9C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		7B0FC35C05A15A0B2E20CDDA /* WatchChatStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchChatStore.swift; sourceTree = "<group>"; };
+		7E6A79BF8E8678F1B3900854 /* MarkdownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarkdownView.swift; sourceTree = "<group>"; };
+		7F848FEA1F3059A7CF044EBB /* Web */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Web; path = Prism/Web; sourceTree = SOURCE_ROOT; };
+		8238067F2F877360A9DE9BA8 /* WispWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WispWatchApp.swift; sourceTree = "<group>"; };
+		8520AB7219FFF573C221260B /* WatchUsageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchUsageStore.swift; sourceTree = "<group>"; };
+		940F3BE65DDE32C05708E7F4 /* UsageSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageSnapshot.swift; sourceTree = "<group>"; };
+		98694C0BF1C7F8F0E19D110E /* WatchChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchChatView.swift; sourceTree = "<group>"; };
+		9F958EC45C0CCAC37B4167CC /* JSONValue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONValue.swift; sourceTree = "<group>"; };
+		A2E966EE79321D77FCD0DC81 /* KeyboardLatencyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardLatencyTests.swift; sourceTree = "<group>"; };
+		A651CBB3B57F63B1BA1688BB /* Memory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Memory.swift; sourceTree = "<group>"; };
+		A7190E41A38D21E2D577E419 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		ACA0EB146B2699D89BD771F3 /* EffortPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffortPicker.swift; sourceTree = "<group>"; };
+		B08F4C06C77EC76474EAF4AE /* Spaces.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Spaces.swift; sourceTree = "<group>"; };
+		B12FF445DF281D75B1B09890 /* WispTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WispTheme.swift; sourceTree = "<group>"; };
+		B534001B6951F52502DE07A4 /* WatchSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSurface.swift; sourceTree = "<group>"; };
+		B777C279615122B77CBBB7A5 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		C78D7C733A35DB715CA5D400 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		CBDE3509BA2B478424FC7DCD /* ChatStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatStore.swift; sourceTree = "<group>"; };
+		D8DE9169431456BEAF0A4E68 /* WatchChat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchChat.swift; sourceTree = "<group>"; };
+		D9C6FD04B14A15129666F794 /* ChatHistorySearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatHistorySearch.swift; sourceTree = "<group>"; };
+		DD32F5EA7D02D8FA01435E1A /* badge-claude.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "badge-claude.png"; sourceTree = "<group>"; };
+		E157D2DDCFE2AF490F1B35DD /* ReplyAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplyAttributes.swift; sourceTree = "<group>"; };
+		E6A73AA278B4E5C510EA9A91 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		E72CD5BB0918323407E1A5D9 /* GenUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenUI.swift; sourceTree = "<group>"; };
+		E7EBBF5D5917720363451431 /* UsageEffects.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = UsageEffects.metal; sourceTree = "<group>"; };
+		EE1C49C32904244756430866 /* WispWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WispWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F290D0CE9C9D7263E81E1815 /* swift-markdown-ui */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "swift-markdown-ui"; path = "Vendor/swift-markdown-ui"; sourceTree = SOURCE_ROOT; };
+		F34F91A379FEB680F45FCEAC /* UsageEffects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageEffects.swift; sourceTree = "<group>"; };
+		F4B9CF0E1E0AA66A26225434 /* bar-empty.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-empty.png"; sourceTree = "<group>"; };
+		F685FE347F48CB117FE5FBCE /* bar-plus.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "bar-plus.png"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		530205CAA2885336FD1EDFD5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5EA917AF5480F8C34E794B7E /* MarkdownUI in Frameworks */,
+				CA328FED19D89965BEF78D65 /* SwiftMath in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		081163646A4A620D92B0DCA2 = {
+			isa = PBXGroup;
+			children = (
+				7F848FEA1F3059A7CF044EBB /* Web */,
+				200ED40574E463C069776784 /* Companion */,
+				FBFB9C693CC6D0C3A8B1B90E /* Packages */,
+				8C82A9A9E1294F24F80AF4F6 /* Prism */,
+				21ED24ECCE835665C1F9B20E /* Shared */,
+				103B2EE1138E761D577548E8 /* UITests */,
+				B70BABD99439CFF0C5C47F4A /* Watch */,
+				E6E1A6464A34AB89187E31AC /* Widgets */,
+				82EA743558BFD02527A88470 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		103B2EE1138E761D577548E8 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				A2E966EE79321D77FCD0DC81 /* KeyboardLatencyTests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		200ED40574E463C069776784 /* Companion */ = {
+			isa = PBXGroup;
+			children = (
+				940F3BE65DDE32C05708E7F4 /* UsageSnapshot.swift */,
+				13FC5B0505AF5171B0C34648 /* UsageStyle.swift */,
+				D8DE9169431456BEAF0A4E68 /* WatchChat.swift */,
+				B12FF445DF281D75B1B09890 /* WispTheme.swift */,
+			);
+			path = Companion;
+			sourceTree = "<group>";
+		};
+		21ED24ECCE835665C1F9B20E /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				E157D2DDCFE2AF490F1B35DD /* ReplyAttributes.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		42E8BE5142248CB84ECDC5EA /* Frames */ = {
+			isa = PBXGroup;
+			children = (
+				DD32F5EA7D02D8FA01435E1A /* badge-claude.png */,
+				154D632510161DCD6F1A28F3 /* badge-plus.png */,
+				2FB6153EB31648A1C2E23126 /* badge-pro.png */,
+				601FAD18D53384EAF060824E /* bar-claude.png */,
+				525EFD3BBC84C92D12ACCD1E /* bar-critical.png */,
+				F4B9CF0E1E0AA66A26225434 /* bar-empty.png */,
+				7930AF85BD14501DDEC3121D /* bar-low.png */,
+				F685FE347F48CB117FE5FBCE /* bar-plus.png */,
+				290A431D7926FB2DC51F3E41 /* bar-pro.png */,
+			);
+			path = Frames;
+			sourceTree = "<group>";
+		};
+		82EA743558BFD02527A88470 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				62562AD35502A54D473FB5AB /* KeystoneUITests.xctest */,
+				2C4EF466FC1BA877D1FEE4F7 /* KeystoneWidgets.appex */,
+				3CBECDC40DB2F7D8BF88B956 /* Prism.app */,
+				EE1C49C32904244756430866 /* WispWatch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8C82A9A9E1294F24F80AF4F6 /* Prism */ = {
+			isa = PBXGroup;
+			children = (
+				4596E0E35AD5094262C86EE0 /* APIClient.swift */,
+				797614D7F2C2EB4869DFFE9C /* Assets.xcassets */,
+				D9C6FD04B14A15129666F794 /* ChatHistorySearch.swift */,
+				CBDE3509BA2B478424FC7DCD /* ChatStore.swift */,
+				A7190E41A38D21E2D577E419 /* ChatView.swift */,
+				1CCE7B697028EA3C1F2EDF3A /* DocumentViewer.swift */,
+				ACA0EB146B2699D89BD771F3 /* EffortPicker.swift */,
+				2442DD6D5E3E31BD0C1D20AA /* Exporter.swift */,
+				E72CD5BB0918323407E1A5D9 /* GenUI.swift */,
+				C78D7C733A35DB715CA5D400 /* Haptics.swift */,
+				31A2C5A806E799DE063D7D19 /* Images.swift */,
+				9F958EC45C0CCAC37B4167CC /* JSONValue.swift */,
+				02DCD09A9C2C4E46650BA593 /* LiveReply.swift */,
+				7E6A79BF8E8678F1B3900854 /* MarkdownView.swift */,
+				A651CBB3B57F63B1BA1688BB /* Memory.swift */,
+				2C77E9C10E4C67AAA3279387 /* MessageViews.swift */,
+				37FCA2F6D86DC0FF7BB4E823 /* Models.swift */,
+				26B8078AD319F7386EE02C62 /* PrismApp.swift */,
+				B777C279615122B77CBBB7A5 /* RootView.swift */,
+				E6A73AA278B4E5C510EA9A91 /* SettingsView.swift */,
+				B08F4C06C77EC76474EAF4AE /* Spaces.swift */,
+				E7EBBF5D5917720363451431 /* UsageEffects.metal */,
+				F34F91A379FEB680F45FCEAC /* UsageEffects.swift */,
+				68104B242C670A83FC4BE07E /* UsageLedger.swift */,
+				3248B746A46C0831D9E9AED4 /* Voice.swift */,
+				50E206C1B720B9CBC2552B50 /* WatchPublisher.swift */,
+				648E7C7700D81A1B2527F836 /* WordDocument.swift */,
+			);
+			path = Prism;
+			sourceTree = "<group>";
+		};
+		B70BABD99439CFF0C5C47F4A /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				7B0FC35C05A15A0B2E20CDDA /* WatchChatStore.swift */,
+				98694C0BF1C7F8F0E19D110E /* WatchChatView.swift */,
+				B534001B6951F52502DE07A4 /* WatchSurface.swift */,
+				8520AB7219FFF573C221260B /* WatchUsageStore.swift */,
+				008BFA9C74306950FBB924D9 /* WatchUsageView.swift */,
+				8238067F2F877360A9DE9BA8 /* WispWatchApp.swift */,
+				42E8BE5142248CB84ECDC5EA /* Frames */,
+			);
+			path = Watch;
+			sourceTree = "<group>";
+		};
+		E6E1A6464A34AB89187E31AC /* Widgets */ = {
+			isa = PBXGroup;
+			children = (
+				5EE5BE13B5E86C701D1188BB /* Info.plist */,
+				50083465000E289911529673 /* ReplyLiveActivity.swift */,
+			);
+			path = Widgets;
+			sourceTree = "<group>";
+		};
+		FBFB9C693CC6D0C3A8B1B90E /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				F290D0CE9C9D7263E81E1815 /* swift-markdown-ui */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		07A25B665B7E607D3D2E706B /* KeystoneUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B423EA5C328AB71AF82FB42B /* Build configuration list for PBXNativeTarget "KeystoneUITests" */;
+			buildPhases = (
+				184B7F79107E44AB8787E3C9 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1E54963B7837CB109A6F1C06 /* PBXTargetDependency */,
+			);
+			name = KeystoneUITests;
+			packageProductDependencies = (
+			);
+			productName = KeystoneUITests;
+			productReference = 62562AD35502A54D473FB5AB /* KeystoneUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		CDFC0F00FA9F3945D4407FE1 /* Prism */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C25105F88BA2397C1CC00D97 /* Build configuration list for PBXNativeTarget "Prism" */;
+			buildPhases = (
+				7560C300E64021D8BADEC8B6 /* Sources */,
+				3E3DEC94F2D9C4F6FCCD8F48 /* Resources */,
+				530205CAA2885336FD1EDFD5 /* Frameworks */,
+				20AA94B06AAE0A48753A277C /* Embed Foundation Extensions */,
+				A11622C6E1DB429C525BDF51 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5423CF860C157D51AECA0C0C /* PBXTargetDependency */,
+				D7B6E9F1281A9C8F2CF5F4F7 /* PBXTargetDependency */,
+			);
+			name = Prism;
+			packageProductDependencies = (
+				423DCA14ADB6F325873F2B0D /* MarkdownUI */,
+				E4C0DED763C7A9EDE066B33C /* SwiftMath */,
+			);
+			productName = Prism;
+			productReference = 3CBECDC40DB2F7D8BF88B956 /* Prism.app */;
+			productType = "com.apple.product-type.application";
+		};
+		EAAA1725550DF802882CECC4 /* KeystoneWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B59954460515A3A50EC9E210 /* Build configuration list for PBXNativeTarget "KeystoneWidgets" */;
+			buildPhases = (
+				5F4ED3790957A3AC79821E26 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KeystoneWidgets;
+			packageProductDependencies = (
+			);
+			productName = KeystoneWidgets;
+			productReference = 2C4EF466FC1BA877D1FEE4F7 /* KeystoneWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		F5EC24909AF61F2E8459E5C0 /* WispWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 491F815C58DFC65652458119 /* Build configuration list for PBXNativeTarget "WispWatch" */;
+			buildPhases = (
+				684D1A2EFB2CBD4153EF94D2 /* Sources */,
+				DD18101D81C24F50BFB43265 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WispWatch;
+			packageProductDependencies = (
+			);
+			productName = WispWatch;
+			productReference = EE1C49C32904244756430866 /* WispWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F89E62DC5A2CEA3C9FF3EC43 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					07A25B665B7E607D3D2E706B = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = CDFC0F00FA9F3945D4407FE1;
+					};
+					CDFC0F00FA9F3945D4407FE1 = {
+						ProvisioningStyle = Automatic;
+					};
+					EAAA1725550DF802882CECC4 = {
+						ProvisioningStyle = Automatic;
+					};
+					F5EC24909AF61F2E8459E5C0 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 0DA5A059EA94E37BB1AE7D8F /* Build configuration list for PBXProject "Prism" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 081163646A4A620D92B0DCA2;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				17053410E309AD170D2AD871 /* XCRemoteSwiftPackageReference "SwiftMath" */,
+				CCB41966B865ACB70352F8BF /* XCLocalSwiftPackageReference "Vendor/swift-markdown-ui" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 82EA743558BFD02527A88470 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				07A25B665B7E607D3D2E706B /* KeystoneUITests */,
+				EAAA1725550DF802882CECC4 /* KeystoneWidgets */,
+				CDFC0F00FA9F3945D4407FE1 /* Prism */,
+				F5EC24909AF61F2E8459E5C0 /* WispWatch */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3E3DEC94F2D9C4F6FCCD8F48 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				74B3E2DD3510B49D4F4A0611 /* Assets.xcassets in Resources */,
+				E07737D5F7AF3FA9DFBA22CB /* Web in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DD18101D81C24F50BFB43265 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				97A9C68C5AABB2FD1AE00A44 /* Assets.xcassets in Resources */,
+				C16B06A8DB92F6DE0A774257 /* badge-claude.png in Resources */,
+				71DC76C641942283610B9015 /* badge-plus.png in Resources */,
+				104123C0CEC3E3AF6CBAEE74 /* badge-pro.png in Resources */,
+				B644F26F890ADD9221944342 /* bar-claude.png in Resources */,
+				11CA28D91E6F7B4A668177DC /* bar-critical.png in Resources */,
+				64E4C57C6E2C048EC9FE9D9E /* bar-empty.png in Resources */,
+				0742E3F443F0CE2032B1C164 /* bar-low.png in Resources */,
+				0982693C88616D4B05A5060D /* bar-plus.png in Resources */,
+				E9209B0301C49E327917BFF0 /* bar-pro.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		184B7F79107E44AB8787E3C9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BCA4072720C6B76D1509390B /* KeyboardLatencyTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5F4ED3790957A3AC79821E26 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3217E7BBF12BFB183AF7F8AA /* ReplyAttributes.swift in Sources */,
+				DEBDF47FF546646F3DA88158 /* ReplyLiveActivity.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		684D1A2EFB2CBD4153EF94D2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E0F4BDFE3DF04FB9D4A2F18F /* UsageSnapshot.swift in Sources */,
+				AABA87178E41FF6B0A75CE88 /* UsageStyle.swift in Sources */,
+				8F4B3FF7F7DDE2DCD008815B /* WatchChat.swift in Sources */,
+				0077E2B5D6755F857BF1BF86 /* WatchChatStore.swift in Sources */,
+				48DB32B358735144CF596C91 /* WatchChatView.swift in Sources */,
+				4F637CDA3932AEA7FEBEC71B /* WatchSurface.swift in Sources */,
+				D07B214E47E1F765A327EEBD /* WatchUsageStore.swift in Sources */,
+				AAB2EB0D8C88EF1F650E4313 /* WatchUsageView.swift in Sources */,
+				E79076A158581EC5184C2CE3 /* WispTheme.swift in Sources */,
+				D557F9490E58FA7C42D2DBCE /* WispWatchApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7560C300E64021D8BADEC8B6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				77A76B13DCF74FDF3C352B92 /* APIClient.swift in Sources */,
+				0C7572E72B4980A6C118F55B /* ChatHistorySearch.swift in Sources */,
+				2FBBD6AEC0BA11FAE9DBC9D0 /* ChatStore.swift in Sources */,
+				3ACB8DEE9BCB6541F1F89CA5 /* ChatView.swift in Sources */,
+				3F36434B13721692FD288278 /* DocumentViewer.swift in Sources */,
+				CCF6875414E5E5B45EA6C6DB /* EffortPicker.swift in Sources */,
+				C5ABC5BB562F723DF5239332 /* Exporter.swift in Sources */,
+				F791FA87EDAEA768EC160A5F /* GenUI.swift in Sources */,
+				F7A2CA96AA6B7D5FCD5EC6AA /* Haptics.swift in Sources */,
+				B796FF2A691E40D47380EB8D /* Images.swift in Sources */,
+				27E959CB6C8D144B0F06E113 /* JSONValue.swift in Sources */,
+				79E2A33077D7D7BCABFA3753 /* LiveReply.swift in Sources */,
+				07531E56C7D936DD33416568 /* MarkdownView.swift in Sources */,
+				58898CE58EE795CEF0518594 /* Memory.swift in Sources */,
+				783F19057534AA642C05ED4A /* MessageViews.swift in Sources */,
+				B68FEA28673FFACECA623584 /* Models.swift in Sources */,
+				208E109E2EF75AA208AF2176 /* PrismApp.swift in Sources */,
+				022C70F9CA0EC0A5C4CF575C /* ReplyAttributes.swift in Sources */,
+				5D9283D75E560A717290B03D /* RootView.swift in Sources */,
+				BFEA1345FA0BD886117DF22C /* SettingsView.swift in Sources */,
+				D21366E9C203E026BD79320D /* Spaces.swift in Sources */,
+				F73111CBD8EF2C96515F0A84 /* UsageEffects.metal in Sources */,
+				1A18D0EBBE117E4187D1442D /* UsageEffects.swift in Sources */,
+				0CC132426BA9EBA44CFED25F /* UsageLedger.swift in Sources */,
+				B4A6AA3592E723CF0B24CBD8 /* UsageSnapshot.swift in Sources */,
+				EA90D864C816C4FA606EE102 /* UsageStyle.swift in Sources */,
+				D49B6CEA91F4B49DDBDFFECD /* Voice.swift in Sources */,
+				FE78D48CA55ACD11D5534D14 /* WatchChat.swift in Sources */,
+				E080723440A3D6F2FB76CBBE /* WatchPublisher.swift in Sources */,
+				6D29E2A0B6279C9E01D2A77C /* WispTheme.swift in Sources */,
+				6C0D57147DB4F9D33F71EF61 /* WordDocument.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1E54963B7837CB109A6F1C06 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CDFC0F00FA9F3945D4407FE1 /* Prism */;
+			targetProxy = 655DB423427494A46E0B1BF9 /* PBXContainerItemProxy */;
+		};
+		5423CF860C157D51AECA0C0C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EAAA1725550DF802882CECC4 /* KeystoneWidgets */;
+			targetProxy = 38DA6546A790C5EAF45BAE2E /* PBXContainerItemProxy */;
+		};
+		D7B6E9F1281A9C8F2CF5F4F7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F5EC24909AF61F2E8459E5C0 /* WispWatch */;
+			targetProxy = 828504B743576DA3D293260F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		119BAAA9A304AE6BEF97CFB9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Wisp;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = org.example.wisp;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.wisp.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		24529E6E75104DD7CEA446BC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.wisp.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Prism;
+			};
+			name = Release;
+		};
+		29316E3336EDA93F62C76D3C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = Widgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.wisp.widgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4E8AB6C50D8E6B5B2BBD9220 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Wisp;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take photos of notes and problems to send in chats.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Dictate messages with your voice.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Attach photos to your messages.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Transcribe your voice into messages.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_NSSupportsLiveActivitiesFrequentUpdates = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.wisp;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		7313E739B37E843AA668311D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Wisp;
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = org.example.wisp;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.wisp.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		982D6354F7A0E5E91097D64D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		A90B14F3E37857ABED390921 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = Widgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.wisp.widgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		AA290C28556218BBFC0B2024 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.wisp.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Prism;
+			};
+			name = Debug;
+		};
+		F77B2C4C002B81D994EADF5F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		FD67B5E1F87349514CB2796D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Wisp;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take photos of notes and problems to send in chats.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Dictate messages with your voice.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Attach photos to your messages.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Transcribe your voice into messages.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_NSSupportsLiveActivitiesFrequentUpdates = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.wisp;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0DA5A059EA94E37BB1AE7D8F /* Build configuration list for PBXProject "Prism" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				982D6354F7A0E5E91097D64D /* Debug */,
+				F77B2C4C002B81D994EADF5F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		491F815C58DFC65652458119 /* Build configuration list for PBXNativeTarget "WispWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7313E739B37E843AA668311D /* Debug */,
+				119BAAA9A304AE6BEF97CFB9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B423EA5C328AB71AF82FB42B /* Build configuration list for PBXNativeTarget "KeystoneUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA290C28556218BBFC0B2024 /* Debug */,
+				24529E6E75104DD7CEA446BC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B59954460515A3A50EC9E210 /* Build configuration list for PBXNativeTarget "KeystoneWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A90B14F3E37857ABED390921 /* Debug */,
+				29316E3336EDA93F62C76D3C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C25105F88BA2397C1CC00D97 /* Build configuration list for PBXNativeTarget "Prism" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FD67B5E1F87349514CB2796D /* Debug */,
+				4E8AB6C50D8E6B5B2BBD9220 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		CCB41966B865ACB70352F8BF /* XCLocalSwiftPackageReference "Vendor/swift-markdown-ui" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "Vendor/swift-markdown-ui";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		17053410E309AD170D2AD871 /* XCRemoteSwiftPackageReference "SwiftMath" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/mgriebling/SwiftMath";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.7.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		423DCA14ADB6F325873F2B0D /* MarkdownUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MarkdownUI;
+		};
+		E4C0DED763C7A9EDE066B33C /* SwiftMath */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 17053410E309AD170D2AD871 /* XCRemoteSwiftPackageReference "SwiftMath" */;
+			productName = SwiftMath;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F89E62DC5A2CEA3C9FF3EC43 /* Project object */;
+}
