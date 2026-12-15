@@ -77,6 +77,7 @@ struct SettingsView: View {
 
                 Section {
                     Button("Delete All Chats", role: .destructive) { confirmDelete = true }
+                        .disabled(!store.isLoaded)
                 } footer: {
                     Text("Wisp \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")").frame(maxWidth: .infinity).padding(.top, 8)
                 }

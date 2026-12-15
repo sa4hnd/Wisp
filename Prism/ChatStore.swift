@@ -22,7 +22,7 @@ final class ChatStore {
             UserDefaults.standard.set(selectedID?.uuidString, forKey: "lastChat")
         }
     }
-    /// False until chats have been read from disk (shows skeletons meanwhile).
+    /// The sidebar and Watch need the full history. The selected chat can appear earlier.
     var isLoaded = false
     var models = APIClient.codexModels + APIClient.claudeModels
     var streamingIDs: Set<UUID> = []
@@ -190,31 +190,47 @@ final class ChatStore {
         let last = d.string(forKey: "lastChat").flatMap(UUID.init(uuidString:))
         if let data = d.data(forKey: "subjects"), let s = try? JSONDecoder().decode([Subject].self, from: data) { subjects = s }
         if let data = d.data(forKey: "skills"), let s = try? JSONDecoder().decode([Skill].self, from: data) { customSkills = s }
-        // Read chats off the main thread so launch is instant, then resume the last open chat.
+        // Restore the visible chat before decoding attachments in the rest of the library.
         Task.detached(priority: .userInitiated) {
-            let all = Persistence.loadAll().filter { !$0.messages.isEmpty }
-            await MainActor.run { self.finishLoading(all, resume: last) }
+            let restored = last.flatMap { Persistence.load($0) }
+            await self.restoreSelection(restored)
+            let remaining = Persistence.loadAll(excluding: restored?.id)
+            await self.finishLoading(remaining)
         }
         Task { await loadModels() }
         Task { await refreshUsage() }
     }
 
-    private func finishLoading(_ all: [Conversation], resume: UUID?) {
-        let ids = Set(all.map(\.id))
-        let started = conversations.filter { !$0.messages.isEmpty && !ids.contains($0.id) }
-        // Older chats had a single shared selection. Keep them independent of new defaults.
-        let previousModel = lastModel, previousEffort = lastEffort
-        conversations = started + all.map { saved in
-            var chat = saved
-            chat.model = saved.model ?? saved.messages.last(where: { $0.model != nil })?.model ?? previousModel
-            chat.effort = saved.effort ?? previousEffort
-            return chat
+    private func migrated(_ saved: Conversation) -> Conversation {
+        // Older chats shared a single selection, independent of new-chat defaults.
+        var chat = saved
+        chat.model = saved.model ?? saved.messages.last(where: { $0.model != nil })?.model ?? lastModel
+        chat.effort = saved.effort ?? lastEffort
+        return chat
+    }
+
+    private func restoreSelection(_ restored: Conversation?) {
+        // Cold launch can finish before the scene is active. Never depend on a
+        // crossfade to remove the placeholder or reveal the first transcript.
+        var transaction = Transaction(animation: nil)
+        transaction.disablesAnimations = true
+        withTransaction(transaction) {
+            if let restored {
+                conversations.append(migrated(restored))
+                if selectedID == nil { selectedID = restored.id }
+            } else if selectedID == nil {
+                newChat()
+            }
         }
-        let keep = selectedID.map { p in started.contains { $0.id == p } } ?? false
-        if keep { }
-        else if let r = resume, ids.contains(r) { selectedID = r }
-        else { newChat() }
-        withAnimation(.easeOut(duration: 0.25)) { isLoaded = true }
+    }
+
+    private func finishLoading(_ remaining: [Conversation]) {
+        // A send, edit, deletion or new chat can happen during the background read.
+        // Keep the live selection and never replace its in-memory version.
+        var known = Set(conversations.map(\.id))
+        conversations.append(contentsOf: remaining.filter { known.insert($0.id).inserted }.map(migrated))
+        conversations.sort { $0.updatedAt > $1.updatedAt }
+        isLoaded = true
     }
 
     private func saveLibrary() {

@@ -21,16 +21,17 @@ struct ChatView: View {
     var streaming: Bool { store.isStreaming(store.selectedID) }
 
     var body: some View {
+        let current = store.selected
         ZStack {
             WispTheme.paper.ignoresSafeArea()
-            if !store.isLoaded {
-                ChatSkeleton().transition(.opacity)
-            } else if let c = conversation, !c.messages.isEmpty {
+            if let c = current, !c.messages.isEmpty {
                 MessagesList(conversation: c, version: MessagesList.version(c),
                              liveReply: c.messages.last.flatMap { $0.isStreaming ? store.live[$0.id] : nil })
                     .equatable()
                     .id(c.id)
                     .transition(.opacity)
+            } else if current == nil && !store.isLoaded {
+                ChatSkeleton().transition(.identity)
             } else {
                 StudyHome()
                     .contentShape(Rectangle())
@@ -86,7 +87,7 @@ struct ChatView: View {
                             .foregroundStyle(temporary ? WispTheme.accent : Color.primary)
                     }
                     .accessibilityLabel(temporary ? "Turn off temporary chat" : "Start temporary chat")
-                    .disabled(!store.isLoaded)
+                    .disabled(current == nil)
                 } else {
                     Button {
                         Haptics.shared.press()

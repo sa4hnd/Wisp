@@ -171,12 +171,26 @@ enum Persistence {
         return u
     }
 
-    static func loadAll() -> [Conversation] {
+    private static func read(_ url: URL, using decoder: JSONDecoder) -> Conversation? {
+        guard let data = try? Data(contentsOf: url),
+              let chat = try? decoder.decode(Conversation.self, from: data),
+              !chat.isTemporary, !chat.messages.isEmpty else { return nil }
+        return chat
+    }
+
+    static func load(_ id: UUID) -> Conversation? {
+        let url = dir.appendingPathComponent("\(id.uuidString).json")
+        guard let chat = read(url, using: JSONDecoder()), chat.id == id else { return nil }
+        return chat
+    }
+
+    static func loadAll(excluding restoredID: UUID?) -> [Conversation] {
         let files = (try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil)) ?? []
-        let dec = JSONDecoder()
-        return files.compactMap { try? dec.decode(Conversation.self, from: Data(contentsOf: $0)) }
-            .filter { !$0.isTemporary }
-            .sorted { $0.updatedAt > $1.updatedAt }
+        let decoder = JSONDecoder()
+        return files.compactMap { url in
+            if let restoredID, UUID(uuidString: url.deletingPathExtension().lastPathComponent) == restoredID { return nil }
+            return read(url, using: decoder)
+        }
     }
 
     static func save(_ c: Conversation) {
