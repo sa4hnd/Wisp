@@ -63,6 +63,7 @@ struct RootView: View {
                 }
             })
         }
+        .modifier(ChatExportPresenter())
         .task(id: library) { if library { await store.refreshUsage() } }
         .sheet(isPresented: $showEffort) {
             EffortSheet()
@@ -291,6 +292,7 @@ struct SidebarView: View {
                     Button { store.moveToSubject(c.id, s.id) } label: { Label(s.name, systemImage: s.icon) }
                 }
             } label: { Label("Move to Space", systemImage: "folder") }
+            ChatExportMenu(chat: c)
             Divider()
             Button(role: .destructive) { withAnimation { store.delete(c.id) } } label: { Label("Delete", systemImage: "trash") }
         }

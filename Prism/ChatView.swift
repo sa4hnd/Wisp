@@ -10,9 +10,6 @@ struct ChatView: View {
     let openSidebar: () -> Void
     @State private var renaming = false
     @State private var newTitle = ""
-    @State private var busy: String?
-    @State private var notice: String?
-    @State private var exportURL: URL?
     @State private var showUsage = false
     @FocusState private var focused: Bool
     @State private var probe = KeyboardProbe()
@@ -69,7 +66,7 @@ struct ChatView: View {
                             }
                             ShareLink(item: transcript(c)) { Label("Share Chat", systemImage: "square.and.arrow.up") }
                             Divider()
-                            Button { exportPDF(c) } label: { Label("Export as PDF", systemImage: "doc.richtext") }
+                            ChatExportMenu(chat: c)
                             Divider()
                             Button(role: .destructive) { withAnimation { store.delete(c.id) } } label: { Label(c.isTemporary ? "End temporary chat" : "Delete", systemImage: "trash") }
                         }
@@ -106,15 +103,6 @@ struct ChatView: View {
         .onChange(of: focused) { _, f in
             if f { probe.start() }
         }
-        .overlay(alignment: .top) {
-            if let busy {
-                Toast(text: busy, icon: nil, loading: true).transition(.move(edge: .top).combined(with: .opacity))
-            } else if let n = notice {
-                Toast(text: n, icon: "exclamationmark.circle", loading: false)
-                    .onTapGesture { notice = nil }
-                    .transition(.move(edge: .top).combined(with: .opacity))
-            }
-        }
         #if DEBUG
         .onAppear {
             if ProcessInfo.processInfo.arguments.contains("-picker") { showEffort = true }
@@ -129,10 +117,6 @@ struct ChatView: View {
                 UsageView().toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showUsage = false } } }
             }.presentationDetents([.large])
         }
-        .sheet(item: Binding(get: { exportURL.map(IdentifiedURL.init) }, set: { exportURL = $0?.url })) { item in
-            ShareSheet(items: [item.url]).presentationDetents([.medium, .large])
-                .onDisappear { try? FileManager.default.removeItem(at: item.url.deletingLastPathComponent()) }
-        }
         .alert("Rename Chat", isPresented: $renaming) {
             TextField("Title", text: $newTitle)
             Button("Cancel", role: .cancel) {}
@@ -145,16 +129,6 @@ struct ChatView: View {
         store.send(text: draft.text, attachments: draft.attachments)
         withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { draft.text = ""; draft.attachments = [] }
         Haptics.shared.press()
-    }
-
-    private func exportPDF(_ c: Conversation) {
-        Haptics.shared.tap()
-        withAnimation(.snappy) { busy = "Creating PDF" }
-        Task {
-            let url = await ChatExporter.pdf(c)
-            withAnimation(.snappy) { busy = nil }
-            if let url { Haptics.shared.success(); exportURL = url } else { Haptics.shared.error(); notice = "Couldn't create the PDF." }
-        }
     }
 
     private func transcript(_ c: Conversation) -> String {

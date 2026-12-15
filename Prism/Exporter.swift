@@ -1,23 +1,187 @@
 import SwiftUI
 import WebKit
 
-/// Exports a chat as a clean PDF (headings, lists, tables, LaTeX via KaTeX), like printed revision notes.
+/// A portable transcript. Never serialize raw provider blocks, embedded files,
+/// tool responses, saved memories, or private model state into a shared file.
+struct ChatTranscript: Encodable {
+    struct Turn: Encodable {
+        let role: Role
+        let createdAt: Date
+        let text: String
+
+        init(_ message: ChatMessage) {
+            role = message.role
+            createdAt = message.createdAt
+            var labels = [String]()
+            var sources = [String]()
+            for block in message.blocks {
+                switch block.type {
+                case "image": labels.append("[Image]")
+                case "document": labels.append("[Attachment: \(block["title"]?.string ?? "Document")]")
+                case "tool_use" where block["name"]?.string == "create_file":
+                    if let name = block["input"]?["filename"]?.string { labels.append("[File: \(name)]") }
+                case "text":
+                    for citation in block["_citations"]?.array ?? [] {
+                        var source: String
+                        if let url = citation["url"]?.string,
+                           let scheme = URL(string: url)?.scheme?.lowercased(), ["http", "https"].contains(scheme) {
+                            source = url
+                        } else if let title = citation["document_title"]?.string {
+                            source = title
+                            if let page = citation["start_page_number"]?.number { source += ", p. \(page.formatted())" }
+                        } else { continue }
+                        if !sources.contains(source) { sources.append(source) }
+                    }
+                default: break
+                }
+            }
+            var parts = [message.readableText]
+            if !labels.isEmpty { parts.append(labels.joined(separator: "\n")) }
+            if !sources.isEmpty { parts.append("Sources\n" + sources.map { "- " + $0 }.joined(separator: "\n")) }
+            text = parts.filter { !$0.isEmpty }.joined(separator: "\n\n")
+        }
+    }
+
+    let title: String
+    let updatedAt: Date
+    let messages: [Turn]
+
+    init(_ chat: Conversation) {
+        title = chat.title
+        updatedAt = chat.updatedAt
+        messages = chat.messages.map(Turn.init).filter { !$0.text.isEmpty }
+    }
+
+    func render(markdown: Bool) -> String {
+        var sections = [(markdown ? "# " : "") + title]
+        for turn in messages {
+            let speaker = turn.role == .user ? "You" : "Wisp"
+            sections.append((markdown ? "## " : "") + speaker + "\n\n" + turn.text)
+        }
+        return sections.joined(separator: "\n\n") + "\n"
+    }
+
+    private var filename: String {
+        let invalid = CharacterSet.controlCharacters.union(CharacterSet(charactersIn: "/\\:"))
+        let clean = title.components(separatedBy: invalid).joined(separator: "-")
+            .trimmingCharacters(in: .whitespacesAndNewlines.union(CharacterSet(charactersIn: ".-")))
+        var name = ""
+        for character in clean.prefix(80) {
+            guard name.utf8.count + character.utf8.count <= 180 else { break }
+            name.append(character)
+        }
+        return name.isEmpty ? "Wisp Chat" : name
+    }
+
+    enum Format: String, CaseIterable {
+        case pdf, docx, md, txt, json
+        var label: String {
+            switch self {
+            case .pdf: "PDF"
+            case .docx: "Word (.docx)"
+            case .md: "Markdown (.md)"
+            case .txt: "Plain Text (.txt)"
+            case .json: "JSON Transcript"
+            }
+        }
+    }
+
+    @concurrent
+    static func export(_ chat: Conversation, as format: Format) async throws -> URL {
+        let transcript = ChatTranscript(chat)
+        let data: Data
+        switch format {
+        case .pdf:
+            guard let pdf = await ChatExporter.pdf(transcript) else { throw CocoaError(.fileWriteUnknown) }
+            data = pdf
+        case .docx: data = WordDocument.render(transcript.render(markdown: true))
+        case .md: data = Data(transcript.render(markdown: true).utf8)
+        case .txt: data = Data(transcript.render(markdown: false).utf8)
+        case .json:
+            let encoder = JSONEncoder()
+            encoder.dateEncodingStrategy = .iso8601
+            encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+            data = try encoder.encode(transcript)
+        }
+        try Task.checkCancellation()
+        return try StudyFiles.write(data, named: transcript.filename + "." + format.rawValue)
+    }
+}
+
+@MainActor @Observable
+private final class ChatExportState {
+    var preparing = false
+    var file: IdentifiedURL?
+    var failed = false
+
+    func start(_ chat: Conversation, format: ChatTranscript.Format) {
+        guard !preparing, file == nil else { return }
+        preparing = true
+        Haptics.shared.tap()
+        Task {
+            defer { preparing = false }
+            do {
+                file = IdentifiedURL(url: try await ChatTranscript.export(chat, as: format))
+                Haptics.shared.success()
+            } catch {
+                failed = true
+                Haptics.shared.error()
+            }
+        }
+    }
+}
+
+/// Present from the root so closing a title menu or a sidebar row never
+/// dismisses the share sheet or destroys its file while it is being prepared.
+struct ChatExportPresenter: ViewModifier {
+    @State private var state = ChatExportState()
+
+    func body(content: Content) -> some View {
+        @Bindable var state = state
+        content.environment(state)
+            .overlay(alignment: .top) {
+                if state.preparing { Toast(text: "Preparing export…", icon: nil, loading: true) }
+            }
+            .sheet(item: $state.file) { item in
+                ShareSheet(items: [item.url])
+                    .presentationDetents([.medium, .large])
+                    .onDisappear { try? FileManager.default.removeItem(at: item.url.deletingLastPathComponent()) }
+            }
+            .alert("Couldn’t export this chat", isPresented: $state.failed) {
+                Button("OK", role: .cancel) {}
+            } message: { Text("Check the available storage or try another format.") }
+    }
+}
+
+struct ChatExportMenu: View {
+    let chat: Conversation
+    @Environment(ChatExportState.self) private var state
+    @Environment(ChatStore.self) private var store
+
+    var body: some View {
+        Menu {
+            ForEach(ChatTranscript.Format.allCases, id: \.self) { format in
+                Button(format.label) { state.start(chat, format: format) }
+            }
+        } label: { Label("Export Chat", systemImage: "square.and.arrow.down") }
+        .disabled(state.preparing || store.isStreaming(chat.id))
+    }
+}
+
 @MainActor
 enum ChatExporter {
-    static func pdf(_ c: Conversation) async -> URL? {
-        let name = String(c.title.replacingOccurrences(of: "/", with: "-").prefix(50))
-        guard let data = await PDFJob(html: html(c)).run() else { return nil }
-        return try? StudyFiles.write(data, named: name + ".pdf")
+    static func pdf(_ transcript: ChatTranscript) async -> Data? {
+        await PDFJob(html: html(transcript)).run()
     }
 
     static func document(_ text: String) async -> Data? {
         await PDFJob(html: layout(markdown(text))).run()
     }
 
-    static func html(_ c: Conversation) -> String {
+    static func html(_ c: ChatTranscript) -> String {
         var body = "<h1>\(esc(c.title))</h1><p class=meta>Wisp · \(c.updatedAt.formatted(date: .long, time: .omitted))</p>"
         for m in c.messages {
-            let t = m.plainText.trimmingCharacters(in: .whitespacesAndNewlines)
+            let t = m.text.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !t.isEmpty else { continue }
             if m.role == .user { body += "<div class=q>\(esc(t).replacingOccurrences(of: "\n", with: "<br>"))</div>" }
             else { body += "<div class=a>\(markdown(t))</div>" }

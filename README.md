@@ -27,6 +27,7 @@ Wisp is a local, open source client. There is no Wisp server and no Wisp account
 ## Features
 
 - **Chat** with streaming replies, Markdown, math (KaTeX and SwiftMath), web search with sources, photo, PDF and text attachments, and a local calculator.
+- **Export Chat** from the chat title menu or by long-pressing a sidebar chat. Save a PDF, Word document, Markdown, plain text or JSON transcript through the iOS share sheet. Exports include source references where available. Images, files and interactive views appear as labels. JSON contains transcript data only.
 - **Spaces** that group chats with their own files and instructions.
 - **Files on request**: ask for a PDF, Word document (.docx), Markdown, CSV or text file. The model returns the contents and Wisp renders the file locally.
 - **Interactive answers** with charts, controls and animated diagrams through the bundled OpenUI renderer.
